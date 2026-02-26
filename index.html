@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HealthFirst BMI Calculator</title>
+
+    <style>
+        /* Page layout */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Main container */
+        .container {
+            background: white;
+            padding: 25px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* Result styling */
+        .result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .normal {
+            color: green;
+        }
+
+        .underweight {
+            color: orange;
+        }
+
+        .overweight {
+            color: darkorange;
+        }
+
+        .obese {
+            color: red;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>BMI Calculator</h2>
+
+    <!-- Input Fields -->
+    <label for="weight">Weight (kg)</label>
+    <input type="text" id="weight">
+
+    <label for="height">Height (meters)</label>
+    <input type="text" id="height">
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <!-- Results Area -->
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+    function calculateBMI() {
+        // Get user inputs
+        let weight = document.getElementById("weight").value;
+        let height = document.getElementById("height").value;
+        let result = document.getElementById("result");
+
+        // Convert inputs to numbers
+        weight = parseFloat(weight);
+        height = parseFloat(height);
+
+        // Validation: empty, non-numeric, zero or negative
+        if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+            result.innerHTML = "Please enter valid positive numbers.";
+            result.className = "result error";
+            return;
+        }
+
+        // BMI Formula: weight / (height * height)
+        let bmi = weight / (height * height);
+        bmi = bmi.toFixed(2);
+
+        let category = "";
+        let className = "";
+
+        // Categorization
+        if (bmi < 18.5) {
+            category = "Underweight";
+            className = "underweight";
+        } else if (bmi >= 18.5 && bmi <= 24.9) {
+            category = "Normal weight";
+            className = "normal";
+        } else if (bmi >= 25 && bmi <= 29.9) {
+            category = "Overweight";
+            className = "overweight";
+        } else {
+            category = "Obese";
+            className = "obese";
+        }
+
+        // Display result
+        result.innerHTML = "BMI: " + bmi + "<br>Category: " + category;
+        result.className = "result " + className;
+    }
+</script>
+
+</body>
+</html>
